@@ -1,33 +1,26 @@
+# Makefile for Lab 9 - Matrix Operations
+# This will compile the program and create an executable
 
-
-# Compiler name
+# the compiler we are using
 CXX = g++
 
-# Compiler options: -Wall shows warnings, -std=c++17 uses modern C++
-CXXFLAGS = -Wall -std=c++17
+# flags tell the compiler to show warnings and use standard C++
+CXXFLAGS = -Wall -std=c++11
 
-# The name of the program to build
+# the name of the final program
 TARGET = lab9
 
-# Default rule: build the program
-all: $(TARGET)
+# the source file we are compiling
+SRC = main.cpp
 
-# Rule to compile main.cpp into the executable "lab9"
-$(TARGET): main.cpp
-	$(CXX) $(CXXFLAGS) -o $(TARGET) main.cpp
+# this rule builds the program
+$(TARGET): $(SRC)
+	$(CXX) $(CXXFLAGS) -o $(TARGET) $(SRC)
 
-# Run the program easily
-run:
+# this rule runs the program after compiling
+run: $(TARGET)
 	./$(TARGET)
 
-# Remove the compiled program (cleanup)
+# this deletes the compiled program (cleanup)
 clean:
 	rm -f $(TARGET)
-
-
-
-
-
-
-
-
